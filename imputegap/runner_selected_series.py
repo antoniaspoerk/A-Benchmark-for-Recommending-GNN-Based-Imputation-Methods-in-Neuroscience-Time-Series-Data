@@ -27,7 +27,6 @@ for area in selected:
     first, last = selected[area]["timepoints"]
     series_text = "all 19 series" if len(series) == 19 else "series " + ", ".join(str(s) for s in series)
 
-    # build this area of the dataset, normalize it and contaminate it
     ts = TimeSeries()
     ts.import_matrix(full.data[first:last, [s - 1 for s in series]])
     ts.normalize(normalizer="z_score", verbose=False)

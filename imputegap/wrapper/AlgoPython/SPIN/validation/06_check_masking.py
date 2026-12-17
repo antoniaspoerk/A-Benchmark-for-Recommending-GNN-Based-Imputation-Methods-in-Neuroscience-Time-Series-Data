@@ -233,7 +233,7 @@ def check():
     try:
         plot()
     except ImportError:
-        print("(matplotlib not installed here -> run 'python check_masking.py plot' in env thesis for the figure)")
+        print("(matplotlib not installed here -> run 'python 06_check_masking.py plot' in env thesis for the figure)")
     os.remove(FILE)
 
 
@@ -274,7 +274,7 @@ def run_all():
     if has("tsl"):
         check()
     elif has("imputegap"):
-        print("\nNext: activate the authors' environment and run  python check_masking.py check")
+        print("\nNext: activate the authors' environment and run  python 06_check_masking.py check")
 
 
 if __name__ == "__main__":

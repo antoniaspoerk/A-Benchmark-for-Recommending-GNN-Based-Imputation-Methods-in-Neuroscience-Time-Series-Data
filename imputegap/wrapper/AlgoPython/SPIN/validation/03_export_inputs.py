@@ -13,9 +13,9 @@ os.chdir(SPIN_REPO)  # tsl reads tsl_config.yaml from the working directory
 from tsl.data import ImputationDataset, SpatioTemporalDataModule  # noqa: E402
 from tsl.data.preprocessing import StandardScaler  # noqa: E402
 
-from run_imputation import get_dataset  # noqa: E402  (authors' function, unchanged)
+from run_imputation import get_dataset  
 
-# values from the authors' config/imputation/spin.yaml and run_imputation.py defaults
+#config/imputation/spin.yaml and run_imputation.py defaults
 WINDOW, STRIDE = 24, 1
 VAL_LEN, TEST_LEN = 0.1, 0.2
 ADJ_THRESHOLD = 0.1
@@ -35,8 +35,6 @@ def squeeze_channel(a):
 
 def export(name, out_dir):
     dataset = get_dataset(name)
-
-    # same as run_imputation.py, SPIN branch
     time_emb = dataset.datetime_encoded(["day", "week"]).values
     adj = dataset.get_connectivity(threshold=ADJ_THRESHOLD, include_self=False, force_symmetric=True)
     data, idx = dataset.numpy(return_idx=True)
@@ -53,7 +51,7 @@ def export(name, out_dir):
                                   splitter=splitter, batch_size=4)
     dm.setup()
 
-    # graph: tsl returns (edge_index, edge_weight) or a dense matrix depending on version
+    #graph: tsl returns (edge_index, edge_weight) or a dense matrix depending on version
     if isinstance(adj, (tuple, list)):
         edge_index, edge_weight = to_np(adj[0]), to_np(adj[1])
     else:
@@ -66,21 +64,21 @@ def export(name, out_dir):
         window_starts = torch_dataset._indices
     scaler = dm.scalers["data"]
 
-    def split_idx(name):  # window indices of one split (attribute names differ across tsl versions)
+    def split_idx(name):  
         idx = getattr(splitter, f"{name}_idxs", None)
         if idx is None:
             idx = getattr(dm, f"{name}set").indices
         return idx
 
     out = dict(
-        data=squeeze_channel(data).astype(np.float32),                         # (T, N), raw values
-        training_mask=squeeze_channel(dataset.training_mask).astype(bool),     # observed & not held out
-        eval_mask=squeeze_channel(dataset.eval_mask).astype(bool),             # held-out points scored in the paper
-        u=np.asarray(time_emb, dtype=np.float32),                              # (T, 4) day/week encoding
+        data=squeeze_channel(data).astype(np.float32),                         #(T, N), raw values
+        training_mask=squeeze_channel(dataset.training_mask).astype(bool),     #observed & not held out
+        eval_mask=squeeze_channel(dataset.eval_mask).astype(bool),             #held-out points scored in the paper
+        u=np.asarray(time_emb, dtype=np.float32),                              #(T, 4) day/week encoding
         edge_index=edge_index.astype(np.int64),
         edge_weight=np.asarray(edge_weight, dtype=np.float32),
-        window_starts=to_np(window_starts).astype(np.int64),                   # start step of every window
-        train_idx=to_np(split_idx("train")).astype(np.int64),                  # window indices per split
+        window_starts=to_np(window_starts).astype(np.int64),                   #start step of every window
+        train_idx=to_np(split_idx("train")).astype(np.int64),                  #window indices per split
         val_idx=to_np(split_idx("val")).astype(np.int64),
         test_idx=to_np(split_idx("test")).astype(np.int64),
         scaler_bias=to_np(scaler.bias).astype(np.float32).reshape(-1),
