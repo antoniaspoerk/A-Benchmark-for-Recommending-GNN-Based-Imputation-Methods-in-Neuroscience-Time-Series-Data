@@ -9,7 +9,7 @@ Masking test on 1000 times 5 matrix:
             original: tsl Imputer.on_train_batch_start() on the original SPINImputer
                      + the loss target of SPINImputer.training_step: original_mask - mask
     Test 3  evaluation masks   which values are missing and scored
-            original: tsl sample_mask() with the paper's "point" and "block" settings
+            original: tsl sample_mask() with the paper's point and block settings
             imputegap:   SPIN's internal 25 % hold-out + ImputeGAP contamination patterns
     Test 4  final output       recovSPIN() fills only missing values, keeps observed values
 """
@@ -168,7 +168,7 @@ def check():
             setattr(cls, "on_train_batch_start", lambda self, *args, **kwargs: None)
             break
 
-    imputer = SPINImputer.__new__(SPINImputer)  # authors' class; only the whitening method is used
+    imputer = SPINImputer.__new__(SPINImputer)  
     object.__setattr__(imputer, "whiten_prob", torch.Tensor(WHITEN_PROB))
     M0 = torch.as_tensor(z["t2_M0"]).to(torch.uint8)
     same_mask, same_target, fractions = [], [], []
@@ -205,7 +205,7 @@ def check():
              "paper: block (faults 12-48 + 5 % points)": block,
              "imputegap: SPIN internal hold-out (25 %)": z["internal_holdout"]}
     masks.update({f"ImputeGAP pattern: {p} ({RATE:.0%})": z[f"pattern_{p}"] for p in PATTERNS})
-    say("Test 3  evaluation / missing-value masks on a 1000 x 5 matrix (expected to differ)")
+    say("Test 3  evaluation / missing-value masks on a 1000 x 5 matrix")
     say(f"        {'mask':44s} {'rate':>6s} {'gaps':>5s} {'mean len':>9s} {'median':>7s} {'max':>5s} "
         f"{'series':>7s} {'co-missing':>11s}")
     for name, m in masks.items():
@@ -223,7 +223,7 @@ def check():
     say("Summary")
     for k, name in [(1, "training mask"), (2, "whitening"), (4, "final output")]:
         say(f"        Test {k} {name:15s}: {'PASS' if ok[k] else 'CHECK'}")
-    say("        Test 3 evaluation masks : documented above (differences by design)")
+    say("        Test 3 evaluation masks : documented")
 
     os.makedirs(RESULTS, exist_ok=True)
     with open(os.path.join(RESULTS, "masking_check.txt"), "w") as f:
