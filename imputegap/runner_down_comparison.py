@@ -8,7 +8,7 @@ ts = TimeSeries()
 print(f"\nImputeGAP downstream models for forcasting : {ts.forecasters}")
 
 # load and normalize the dataset
-ts.load_series(data="eeg-alcohol", normalizer="z_score")
+ts.load_series(data="chlorine", normalizer="z_score")
 
 # contaminate the time series
 ts_m = GenGAP.disjoint(input_data=ts.data, rate_series=0.4, offset=0, reverse=True)
