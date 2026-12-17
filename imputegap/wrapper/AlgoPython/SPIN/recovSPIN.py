@@ -120,7 +120,6 @@ def reconstruct(model, imputegap_loader, edge_index, edge_weight, scaler, device
     return preds * scaler["std"][:, 0] + scaler["mean"][:, 0]  
 
 def prepare_deep_learning_params(incomp_data, seq_len, batch_size, sliding_windows, tr_ratio, verbose):
-    # was utils.prepare_deep_learning_params in ImputeGAP 1.1.2 (removed in 1.1.3); same logic
     error = False
     multivariate = sliding_windows == 0
     if seq_len == -1 or batch_size == -1:
