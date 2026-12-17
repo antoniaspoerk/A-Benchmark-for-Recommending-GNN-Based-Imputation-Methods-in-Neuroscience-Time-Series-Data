@@ -27,10 +27,10 @@ Test 3  evaluation / missing-value masks on a 1000 x 5 matrix
         (co-missing = share of time steps where >= 2 series are missing at the same time)
 
 Test 4  recovSPIN() output
-        observed values unchanged: True; missing values filled: 200 -> 0 left
+        observed values unchanged: True; missing values filled: 200 -> 0 left (1 series out of 5 = 20% and 200 out of 1000 =20% -> 200 out of 5000)
 
 Summary
         Test 1 training mask  : PASS
         Test 2 whitening      : PASS
         Test 4 final output   : PASS
-        Test 3 evaluation masks : documented above
+        Test 3 evaluation masks : documented
