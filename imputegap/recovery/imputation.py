@@ -2806,7 +2806,7 @@ class Imputation:
             Changes
             -------
 
-            - Adaptation of the node similarity graph from the data: no meta data with sensor distances is available, the adjacency is computed from the Pearson correlation of the training data (threshold 0.1, symmetric, no self-loops), or fully connected if sim_type='uniform'
+            - Adaptation of the node similarity graph from the data: since no meta data with sensor distances is available, the adjacency is computed from the Pearson correlation of the training data (threshold 0.1, symmetric, no self-loops), or fully connected if sim_type='uniform'
 
             - Adaptation of the temporal encoding: since ImputeGAP provides no timestamps, a synthetic time index with 5-minute steps is used to compute the day/week sine-cosine features (as in GRIN)
 
