@@ -11,13 +11,13 @@ print(f"\nImputeGAP downstream models for forcasting : {ts.forecasters}")
 ts.load_series(data="chlorine", normalizer="z_score")
 
 # contaminate the time series
-ts_m = GenGAP.disjoint(input_data=ts.data, rate_series=0.4, offset=0, reverse=True)
+ts_m = GenGAP.disjoint(input_data=ts.data, rate_series=0.4, offset=0, reverse=False)
 
 # define the downstream options
 downstream = Downstream(input_data=ts.data, incomp_data=ts_m)
 
 # launch the analysis
-comparison = downstream.eval(imp_algs=["SPIN", "GRIN"],
+comparison = downstream.eval(imp_algs=["SPIN", "SAITS"],
                              model="chronos",
                              horizons=[128],
                              season=128,
