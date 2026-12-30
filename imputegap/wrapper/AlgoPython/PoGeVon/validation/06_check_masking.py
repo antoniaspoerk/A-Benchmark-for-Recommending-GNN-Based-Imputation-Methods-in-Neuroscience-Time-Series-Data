@@ -77,7 +77,7 @@ class SeededModel(torch.nn.Module):
         self.model, self.mask = model, None
 
     def forward(self, x, mask, adj, pos, timestamp):
-        self.mask = mask.bool().clone()
+        self.x, self.mask = x.clone(), mask.bool().clone()
         torch.manual_seed(0)
         return self.model(x, mask.bool(), adj, pos, timestamp)
 
@@ -124,7 +124,7 @@ say(f"Test 1  training mask identical: {ok['1 training mask']} ({train_mask.sum(
 known = batch["mask"]
 torch.manual_seed(1)
 original_training_step(model, batch, mine.WHITEN_PROB)
-kept_authors = model.mask
+x_authors, kept_authors = model.x, model.mask
 captured = []
 hook = model.register_forward_pre_hook(lambda m, args: captured.append((args[0].clone(), args[1].clone())))
 state = {k: v.clone() for k, v in model.state_dict().items()}
@@ -134,11 +134,11 @@ model.load_state_dict(state)
 x_mine, kept_mine = captured[0]  # first call = the training step
 hidden = lambda kept: (known & ~kept).sum().item() / known.sum().item()
 no_unhide = not (kept_mine & ~known).any()
-no_leak = (x_mine[~kept_mine] == 0).all().item()
-ok["2 whitening"] = abs(hidden(kept_mine) - 0.05) < 0.01 and abs(hidden(kept_authors) - 0.05) < 0.01 and no_unhide and no_leak
+same_input = torch.equal(x_mine, x_authors)
+ok["2 whitening"] = abs(hidden(kept_mine) - 0.05) < 0.01 and abs(hidden(kept_authors) - 0.05) < 0.01 and no_unhide and same_input
 say(f"Test 2  hidden during training: original {hidden(kept_authors):.1%}, ImputeGAP version {hidden(kept_mine):.1%} (expected 5 %)")
 say(f"        never un-hides missing values: {no_unhide}")
-say(f"        hidden values are 0 in the model input: {no_leak}\n")
+say(f"        model input x identical to the original: {same_input}\n")
 
 # Test 3
 masks = {"paper: point (25 % random)": sample_mask((T, N), p=0.0, p_noise=0.25, rng=np.random.default_rng(222)).astype(bool),

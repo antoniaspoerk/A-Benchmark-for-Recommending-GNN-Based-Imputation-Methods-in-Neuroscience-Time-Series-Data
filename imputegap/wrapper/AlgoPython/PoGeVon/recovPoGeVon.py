@@ -73,7 +73,7 @@ def train(model, train_loader, valid_loader, device, epochs, lr, patience, verbo
             # whitening: hide 5% more values, so the model learns to fill them
             keep = torch.rand(batch["mask"].shape, device=device) > WHITEN_PROB
             batch["mask"] = batch["mask"] & keep
-            batch["x"] = batch["y"] * batch["mask"]
+
 
             loss = compute_loss(forward(model, batch), batch)
             optimizer.zero_grad()

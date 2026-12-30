@@ -1,0 +1,11 @@
+parameter names: authors 106, yours 106; only in authors: []; only in yours: []; shape mismatches: []
+  output 0 (final x_hat): max |diff| = 0.00e+00
+  output 1 (intermediate prediction 1): max |diff| = 0.00e+00
+  output 2 (intermediate prediction 2): max |diff| = 0.00e+00
+  output 3 (intermediate prediction 3): max |diff| = 0.00e+00
+  output 4 (intermediate prediction 4): max |diff| = 0.00e+00
+  output 5 (latent mean (forward)): max |diff| = 0.00e+00
+  output 6 (latent mean (backward)): max |diff| = 0.00e+00
+  output 7 (predicted graph (forward)): max |diff| = 0.00e+00
+  output 8 (predicted graph (backward)): max |diff| = 0.00e+00
+RESULT: SAME model (identical outputs)
